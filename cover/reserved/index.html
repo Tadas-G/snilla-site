@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snilla – Thanks!</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/logo.png">
+<style>
+  :root { --bg:#faf7f2; --ink:#1f2421; --muted:#6b716d; --accent:#2e7d6b; --warm:#f2c14e; --line:#ece7df; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:520px; margin:40px auto; padding:0 18px; text-align:center; }
+  .logo { font-weight:900; font-size:1.6rem; letter-spacing:-.03em; } .logo span { color:var(--warm); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px 20px; margin-top:18px; }
+  h1 { font-size:1.4rem; margin:0 0 10px; }
+  p { color:var(--muted); line-height:1.5; }
+  .btn { display:block; padding:16px; border-radius:12px; font-weight:800; font-size:1.05rem; background:var(--accent); color:#fff; text-decoration:none; margin-top:16px; }
+  .small { font-size:.8rem; }
+  a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">snilla<span>.</span></div>
+  <div class="card">
+    <h1 data-t="h1"></h1>
+    <p data-t="p1"></p>
+    <a class="btn" id="mail" data-t="btn"></a>
+    <p class="small" data-t="p2"></p>
+  </div>
+  <p class="small"><a href="/cover/" data-t="back"></a> · <a href="/privacy/" data-t="privacy"></a></p>
+</main>
+<script>
+const T = {
+  en: { h1:'Thanks – you are early! 🐧', p1:'We are not shipping yet. Orders open in a few days. Want 10% off and a message on launch day?', btn:'Notify me + 10% off', p2:'Opens your email app with a ready message to info@snilla.com. No payment, no spam.', back:'Back', privacy:'Privacy', subj:'Notify me – windscreen cover', body:'Hi Snilla, please notify me when the windscreen cover launches (10% off).' },
+  de: { h1:'Danke – du bist früh dran! 🐧', p1:'Wir versenden noch nicht. Bestellungen starten in wenigen Tagen. 10 % Rabatt und eine Nachricht zum Start?', btn:'Benachrichtigen + 10 % Rabatt', p2:'Öffnet deine E-Mail-App mit einer fertigen Nachricht an info@snilla.com. Keine Zahlung, kein Spam.', back:'Zurück', privacy:'Datenschutz', subj:'Benachrichtigen – Scheibenabdeckung', body:'Hallo Snilla, bitte benachrichtigt mich zum Start der Scheibenabdeckung (10 % Rabatt).' },
+  sv: { h1:'Tack – du är tidigt ute! 🐧', p1:'Vi skickar inte än. Beställningar öppnar om några dagar. Vill du ha 10 % rabatt och ett meddelande vid lansering?', btn:'Meddela mig + 10 % rabatt', p2:'Öppnar din e-postapp med ett färdigt meddelande till info@snilla.com. Ingen betalning, ingen spam.', back:'Tillbaka', privacy:'Integritet', subj:'Meddela mig – vindrutoskydd', body:'Hej Snilla, meddela mig när vindrutoskyddet lanseras (10 % rabatt).' },
+};
+const q = new URLSearchParams(location.search);
+const l = T[q.get('lang')] ? q.get('lang') : (T[localStorage.getItem('lang')] ? localStorage.getItem('lang') : 'en');
+document.documentElement.lang = l;
+document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[l][e.dataset.t]);
+const s = q.get('s') ? ' [' + q.get('s') + ']' : '';
+document.getElementById('mail').href = 'mailto:info@snilla.com?subject=' + encodeURIComponent(T[l].subj + s) + '&body=' + encodeURIComponent(T[l].body);
+</script>
+</body>
+</html>
