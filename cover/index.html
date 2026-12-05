@@ -19,7 +19,8 @@
   select { border:1px solid var(--line); background:#fff; border-radius:8px; padding:4px 6px; }
   main { max-width:560px; margin:auto; padding:0 18px 40px; }
   .card { background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; }
-  .card img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 45%; display:block; }
+  .pic { position:relative; aspect-ratio:7/8; overflow:hidden; }
+  .pic img { position:absolute; left:0; top:-78.6%; width:156.7%; display:block; }
   .in { padding:18px; }
   h1 { margin:0 0 6px; font-size:1.5rem; line-height:1.2; }
   .sub { margin:0; color:var(--muted); }
@@ -41,7 +42,7 @@
 </header>
 <main>
   <div class="card">
-    <img src="/img/cover.jpg" alt="">
+    <div class="pic"><img src="/img/cover.jpg" alt=""></div>
     <div class="in">
       <span class="badge" data-t="badge"></span>
       <h1 data-t="h1"></h1>
