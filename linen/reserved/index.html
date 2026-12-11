@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snilla – Thanks!</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/logo.png">
+<style>
+  :root { --bg:#faf7f2; --ink:#1f2421; --muted:#6b716d; --accent:#2e7d6b; --warm:#f2c14e; --line:#ece7df; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:520px; margin:40px auto; padding:0 18px; text-align:center; }
+  .logo { font-weight:900; font-size:1.6rem; letter-spacing:-.03em; } .logo span { color:var(--warm); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px 20px; margin-top:18px; }
+  h1 { font-size:1.4rem; margin:0 0 10px; }
+  p { color:var(--muted); line-height:1.5; }
+  input { width:100%; padding:15px; font-size:1.05rem; border:1px solid #cfc8bd; border-radius:12px; margin-top:12px; }
+  button { width:100%; padding:16px; border-radius:12px; font-weight:800; font-size:1.05rem; background:var(--accent); color:#fff; border:0; margin-top:10px; cursor:pointer; }
+  button:disabled { opacity:.6; }
+  .small { font-size:.8rem; }
+  .ok { display:none; font-size:1.1rem; color:var(--ink); font-weight:700; }
+  a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">snilla<span>.</span></div>
+  <div class="card">
+    <h1 data-t="h1"></h1>
+    <p data-t="p1"></p>
+    <form id="f">
+      <input id="email" type="email" required autocomplete="email" data-ph="ph">
+      <button id="btn" type="submit" data-t="btn"></button>
+    </form>
+    <p class="ok" id="ok" data-t="ok"></p>
+    <p class="small" data-t="p2"></p>
+  </div>
+  <p class="small"><a href="/linen/" data-t="back"></a> · <a href="/privacy/" data-t="privacy"></a></p>
+</main>
+<script>
+const T = {
+  en: { h1:'Thanks – you are early! 🎁', p1:'The linen towel is not on sale yet. Leave your e-mail and get 10% off on launch day.', ph:'your@email.com', btn:'Notify me + 10% off', ok:'✓ Done! We will e-mail you on launch day.', p2:'No payment, no spam. Only the launch message.', back:'Back', privacy:'Privacy' },
+  de: { h1:'Danke – du bist früh dran! 🎁', p1:'Das Leinentuch ist noch nicht erhältlich. Hinterlasse deine E-Mail und erhalte 10 % Rabatt zum Start.', ph:'deine@email.de', btn:'Benachrichtigen + 10 % Rabatt', ok:'✓ Erledigt! Wir schreiben dir zum Start.', p2:'Keine Zahlung, kein Spam. Nur die Start-Nachricht.', back:'Zurück', privacy:'Datenschutz' },
+  sv: { h1:'Tack – du är tidigt ute! 🎁', p1:'Linnehandduken säljs inte än. Lämna din e-post och få 10 % rabatt vid lansering.', ph:'din@epost.se', btn:'Meddela mig + 10 % rabatt', ok:'✓ Klart! Vi mejlar dig vid lansering.', p2:'Ingen betalning, ingen spam. Bara lanseringsmeddelandet.', back:'Tillbaka', privacy:'Integritet' },
+};
+const q = new URLSearchParams(location.search);
+const l = T[q.get('lang')] ? q.get('lang') : (T[localStorage.getItem('lang')] ? localStorage.getItem('lang') : 'en');
+document.documentElement.lang = l;
+document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[l][e.dataset.t]);
+document.getElementById('email').placeholder = T[l].ph;
+
+// Saved to the Snilla waitlist Google Form (responses visible only to the owner).
+const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSe0yx7LLI3Dd7WDeWtfxPcvkGpUzZLMlNz0N35XysnueJuZIg/formResponse';
+document.getElementById('f').onsubmit = async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('btn');
+  btn.disabled = true;
+  const body = new URLSearchParams({
+    'entry.1722846331': document.getElementById('email').value.trim(),
+    'entry.1301157648': 'linen-' + (q.get('s') || 'direct'),
+    'entry.1065444203': l,
+  });
+  try { await fetch(FORM, { method: 'POST', mode: 'no-cors', body }); } catch (_) {}
+  document.getElementById('f').style.display = 'none';
+  document.getElementById('ok').style.display = 'block';
+};
+</script>
+</body>
+</html>
