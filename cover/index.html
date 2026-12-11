@@ -19,8 +19,16 @@
   select { border:1px solid var(--line); background:#fff; border-radius:8px; padding:4px 6px; }
   main { max-width:560px; margin:auto; padding:0 18px 40px; }
   .card { background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; }
-  .pic { display:flex; justify-content:center; background:#1f2421; }
-  .pic video { display:block; width:100%; max-width:calc(80vh * 9 / 16); aspect-ratio:9/16; object-fit:cover; }
+  .gal { background:#1f2421; padding-bottom:10px; }
+  .stage { position:relative; margin:auto; width:100%; max-width:calc(78vh * 9 / 16); aspect-ratio:9/16; overflow:hidden; }
+  .stage img, .stage video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .stage [hidden] { display:none !important; }
+  .cap { color:#d9dedb; font-size:.8rem; text-align:center; margin:8px 0 0; min-height:1em; }
+  .thumbs { display:flex; justify-content:center; gap:8px; margin-top:8px; }
+  .th { position:relative; width:58px; aspect-ratio:9/16; border-radius:10px; overflow:hidden; padding:0; border:2px solid transparent; background:#000; cursor:pointer; opacity:.6; }
+  .th.on { border-color:var(--warm); opacity:1; }
+  .th img { width:100%; height:100%; object-fit:cover; display:block; }
+  .th span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.3rem; background:rgba(0,0,0,.35); }
   .in { padding:18px; }
   h1 { margin:0 0 6px; font-size:1.5rem; line-height:1.2; }
   .sub { margin:0; color:var(--muted); }
@@ -30,6 +38,15 @@
   .btn { display:block; width:100%; text-align:center; padding:16px; border-radius:12px; font-weight:800; font-size:1.1rem; border:0; background:var(--accent); color:#fff; text-decoration:none; margin-top:14px; }
   .badge { display:inline-block; background:var(--warm); font-size:.75rem; font-weight:800; padding:3px 10px; border-radius:99px; margin-bottom:10px; }
   .ai { font-size:.75rem; color:var(--muted); margin-top:8px; }
+  .dims { position:absolute; inset:0; pointer-events:none; }
+  .dims span { position:absolute; color:#1f2421; background:rgba(255,255,255,.9); font-weight:800; font-size:.85rem; padding:3px 8px; border-radius:99px; }
+  .dims .w { left:50%; top:34%; transform:translateX(-50%); }
+  .dims .h { right:3%; top:51%; transform:translateY(-50%); }
+  .dims::before { content:''; position:absolute; left:15%; right:15%; top:37.5%; border-top:2px dashed #1f2421; }
+  .dims::after { content:''; position:absolute; top:39%; bottom:36%; right:13%; border-right:2px dashed #1f2421; }
+  .spec { width:100%; border-collapse:collapse; font-size:.9rem; margin:6px 0 4px; }
+  .spec th { text-align:left; color:var(--muted); font-weight:600; padding:7px 10px 7px 0; width:32%; vertical-align:top; border-top:1px solid var(--line); }
+  .spec td { padding:7px 0; border-top:1px solid var(--line); }
   footer { text-align:center; color:var(--muted); font-size:.8rem; padding:20px; }
   footer a { color:inherit; }
 </style>
@@ -42,7 +59,12 @@
 </header>
 <main>
   <div class="card">
-    <div class="pic"><video data-v="cover" poster="/img/cover.jpg" muted autoplay loop playsinline preload="metadata"></video></div>
+    <div class="gal">
+      <div class="stage"><img id="main" src="/img/cover-car.jpg" alt=""><video data-v="cover" poster="/img/cover.jpg" muted loop playsinline preload="metadata" hidden></video>
+        <div class="dims" id="dims" hidden><span class="w">≈ 147 cm</span><span class="h">≈ 118 cm</span></div></div>
+      <p class="cap" id="cap"></p>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
     <div class="in">
       <span class="badge" data-t="badge"></span>
       <h1 data-t="h1"></h1>
@@ -50,6 +72,13 @@
       <p class="price" data-t="price"></p>
       <p class="note" data-t="note"></p>
       <ul><li data-t="b1"></li><li data-t="b2"></li><li data-t="b3"></li></ul>
+      <table class="spec">
+        <tr><th data-t="sSize"></th><td data-t="vSize"></td></tr>
+        <tr><th data-t="sFit"></th><td data-t="vFit"></td></tr>
+        <tr><th data-t="sHold"></th><td data-t="vHold"></td></tr>
+        <tr><th data-t="sFold"></th><td data-t="vFold"></td></tr>
+        <tr><th data-t="sBox"></th><td data-t="vBox"></td></tr>
+      </table>
       <a class="btn" id="go" href="/cover/reserved/" data-t="btn"></a>
       <p class="ai" data-t="ai"></p>
     </div>
@@ -58,20 +87,38 @@
 <footer>© 2026 Snilla · <a href="mailto:info@snilla.com">info@snilla.com</a> · <a href="/privacy/" data-t="privacy"></a></footer>
 <script>
 const T = {
-  en: { bar:'❄️ Launching this winter · EU delivery', badge:'Pre-launch', h1:'Windscreen cover. No more scraping.', sub:'Put it on in the evening. Pull it off in the morning. Done in under a minute.', price:'€24.99', note:'Launch price · no payment now', b1:'Covers the whole windscreen, magnets + door flaps', b2:'No ice, no frost, no scraper', b3:'Folds into a small pouch', btn:'Reserve yours', ai:'Photo: AI-generated illustration.', privacy:'Privacy' },
-  de: { bar:'❄️ Start diesen Winter · Lieferung in der EU', badge:'Vorverkauf', h1:'Frontscheiben-Abdeckung. Nie mehr kratzen.', sub:'Abends drauf. Morgens runter. In unter einer Minute fertig.', price:'24,99 €', note:'Startpreis · jetzt keine Zahlung', b1:'Deckt die ganze Scheibe ab, Magnete + Türlaschen', b2:'Kein Eis, kein Frost, kein Kratzer', b3:'Passt gefaltet in eine kleine Tasche', btn:'Jetzt reservieren', ai:'Foto: KI-generierte Illustration.', privacy:'Datenschutz' },
-  sv: { bar:'❄️ Lansering i vinter · leverans inom EU', badge:'Förlansering', h1:'Vindrutoskydd. Aldrig mer skrapa.', sub:'På på kvällen. Av på morgonen. Klart på under en minut.', price:'24,99 €', note:'Lanseringspris · ingen betalning nu', b1:'Täcker hela vindrutan, magneter + dörrflikar', b2:'Ingen is, ingen frost, ingen skrapa', b3:'Viks ihop i en liten påse', btn:'Reservera din', ai:'Foto: AI-genererad illustration.', privacy:'Integritet' },
+  en: { c1:'On the car: covers only the glass', c2:'Morning: pull it off – the glass underneath is clear', c3:'Size, laid flat (approx.)', c4:'Folded: fits in the door pocket', cv:'Video', sSize:'Size', vSize:'approx. 147 × 118 cm (exact size confirmed before launch)', sFit:'Fits', vFit:'Most cars and small SUVs – windscreen only', sHold:'Holds with', vHold:'Magnets in the edge + one flap per front door', sFold:'Folded', vFold:'Into a small zip pouch – door pocket or under the seat', sBox:'In the box', vBox:'1 cover, 1 storage pouch', ai:'Photos and video: AI-generated illustrations. The real product may differ slightly.', bar:'❄️ Launching this winter · EU delivery', badge:'Pre-launch', h1:'Windscreen cover. No more scraping.', sub:'Put it on in the evening. Pull it off in the morning. Done in under a minute.', price:'€24.99', note:'Launch price · no payment now', b1:'Covers the whole windscreen, magnets + door flaps', b2:'No ice, no frost, no scraper', b3:'Folds into a small pouch', btn:'Reserve yours', privacy:'Privacy' },
+  de: { c1:'Am Auto: deckt nur die Scheibe ab', c2:'Morgens: abziehen – die Scheibe darunter ist frei', c3:'Größe, flach ausgelegt (ca.)', c4:'Gefaltet: passt ins Türfach', cv:'Video', sSize:'Größe', vSize:'ca. 147 × 118 cm (genaue Größe vor dem Start bestätigt)', sFit:'Passt für', vFit:'Die meisten Pkw und kleine SUVs – nur Frontscheibe', sHold:'Hält mit', vHold:'Magneten im Rand + je einer Lasche pro Vordertür', sFold:'Gefaltet', vFold:'In eine kleine Reißverschlusstasche – Türfach oder unter den Sitz', sBox:'Lieferumfang', vBox:'1 Abdeckung, 1 Aufbewahrungstasche', ai:'Fotos und Video: KI-generierte Illustrationen. Das echte Produkt kann leicht abweichen.', bar:'❄️ Start diesen Winter · Lieferung in der EU', badge:'Vorverkauf', h1:'Frontscheiben-Abdeckung. Nie mehr kratzen.', sub:'Abends drauf. Morgens runter. In unter einer Minute fertig.', price:'24,99 €', note:'Startpreis · jetzt keine Zahlung', b1:'Deckt die ganze Scheibe ab, Magnete + Türlaschen', b2:'Kein Eis, kein Frost, kein Kratzer', b3:'Passt gefaltet in eine kleine Tasche', btn:'Jetzt reservieren', privacy:'Datenschutz' },
+  sv: { c1:'På bilen: täcker bara rutan', c2:'Morgon: dra av – rutan under är ren', c3:'Storlek, utbredd (ca)', c4:'Hopvikt: ryms i dörrfacket', cv:'Video', sSize:'Storlek', vSize:'ca 147 × 118 cm (exakt storlek bekräftas före lansering)', sFit:'Passar', vFit:'De flesta bilar och mindre SUV:ar – bara vindrutan', sHold:'Sitter med', vHold:'Magneter i kanten + en flik per framdörr', sFold:'Hopvikt', vFold:'I en liten påse med dragkedja – dörrfack eller under sätet', sBox:'I förpackningen', vBox:'1 skydd, 1 förvaringspåse', ai:'Foton och video: AI-genererade illustrationer. Den riktiga produkten kan skilja sig något.', bar:'❄️ Lansering i vinter · leverans inom EU', badge:'Förlansering', h1:'Vindrutoskydd. Aldrig mer skrapa.', sub:'På på kvällen. Av på morgonen. Klart på under en minut.', price:'24,99 €', note:'Lanseringspris · ingen betalning nu', b1:'Täcker hela vindrutan, magneter + dörrflikar', b2:'Ingen is, ingen frost, ingen skrapa', b3:'Viks ihop i en liten påse', btn:'Reservera din', privacy:'Integritet' },
 };
 const q = new URLSearchParams(location.search);
 const pick = q.get('lang') || localStorage.getItem('lang') || (navigator.language || 'en').slice(0, 2);
 const lang = T[pick] ? pick : 'en';
+// Gallery: product photos first, the product video last. The flat photo (index 2) shows the size labels.
+const IMGS = ['/img/cover-car.jpg', '/img/cover-off.jpg', '/img/cover-flat.jpg', '/img/cover-pouch.jpg'];
+const SIZE_PHOTO = 2;
+document.getElementById('thumbs').innerHTML = IMGS.map((src, i) =>
+  `<button class="th" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${src}" alt=""></button>`).join('') +
+  `<button class="th" data-i="${IMGS.length}" aria-label="Video"><img src="/img/cover.jpg" alt=""><span>▶</span></button>`;
+let cur = 0;
+function show(i) {
+  cur = i;
+  const main = document.getElementById('main'), v = document.querySelector('video[data-v]'), t = T[document.documentElement.lang] || T.en;
+  document.querySelectorAll('.th').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  if (i < IMGS.length) { main.src = IMGS[i]; main.hidden = false; v.hidden = true; v.pause(); }
+  else { main.hidden = true; v.hidden = false; v.currentTime = 0; v.play().catch(() => {}); }
+  document.getElementById('dims').hidden = i !== SIZE_PHOTO;
+  document.getElementById('cap').textContent = [t.c1, t.c2, t.c3, t.c4, t.cv][i] || '';
+}
+document.querySelectorAll('.th').forEach(b => b.onclick = () => show(+b.dataset.i));
 function apply(l) {
   document.documentElement.lang = l;
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[l][e.dataset.t]);
   document.getElementById('lang').value = l;
   // The product video at the top plays in the chosen language.
   const v = document.querySelector('video[data-v]'), src = '/vid/' + v.dataset.v + '-' + l + '.mp4';
-  if (v.getAttribute('src') !== src) { v.src = src; v.play().catch(() => {}); }
+  if (v.getAttribute('src') !== src) { v.src = src; if (!v.hidden) v.play().catch(() => {}); }
+  show(cur);
   localStorage.setItem('lang', l);
   // Keeps the source video (?s=) on the reserve click, so each video's buy intent can be counted.
   const s = q.get('s');
