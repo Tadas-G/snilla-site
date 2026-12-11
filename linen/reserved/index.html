@@ -52,6 +52,13 @@ document.getElementById('email').placeholder = T[l].ph;
 
 // Saved to the Snilla waitlist Google Form (responses visible only to the owner).
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSe0yx7LLI3Dd7WDeWtfxPcvkGpUzZLMlNz0N35XysnueJuZIg/formResponse';
+// Every Reserve click is counted, even when no e-mail is left: one "(clicked Reserve)" row per visit.
+if (location.hostname === 'snilla.com' && !sessionStorage.getItem('clicked:' + location.pathname)) {
+  sessionStorage.setItem('clicked:' + location.pathname, '1');
+  fetch(FORM, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({
+    'entry.1722846331': '(clicked Reserve)', 'entry.1301157648': 'linen-' + (q.get('s') || 'direct'), 'entry.1065444203': l,
+  }) }).catch(() => {});
+}
 document.getElementById('f').onsubmit = async (e) => {
   e.preventDefault();
   const btn = document.getElementById('btn');

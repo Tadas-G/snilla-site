@@ -46,9 +46,9 @@
   .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
   .prod { background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; text-decoration:none; display:flex; flex-direction:column; transition:transform .2s, box-shadow .2s; }
   .prod:hover { transform:translateY(-4px); box-shadow:0 18px 40px rgba(31,36,33,.12); }
-  .ph { position:relative; aspect-ratio:4/5; overflow:hidden; background:#eee; }
-  .ph img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
-  .prod:hover .ph img { transform:scale(1.04); }
+  .ph { position:relative; aspect-ratio:9/16; overflow:hidden; background:#eee; }
+  .ph video { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s; }
+  .prod:hover .ph video { transform:scale(1.04); }
   .tag { position:absolute; left:12px; top:12px; background:var(--warm); font-size:.72rem; font-weight:800; padding:4px 10px; border-radius:99px; }
   .info { padding:14px 16px 16px; display:flex; flex-direction:column; gap:4px; flex:1; }
   .info .cat { font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:700; }
@@ -115,12 +115,12 @@
     <div class="head"><h2 data-t="shop"></h2><span class="count" data-t="count"></span></div>
     <div class="grid">
       <a class="prod" data-href="/linen/">
-        <div class="ph"><img src="/img/linen.jpg" alt="" style="object-position:50% 60%"><span class="tag" data-t="new"></span></div>
+        <div class="ph"><video data-v="linen" poster="/img/linen.jpg" muted autoplay loop playsinline preload="metadata"></video><span class="tag" data-t="new"></span></div>
         <div class="info"><span class="cat" data-t="c1"></span><h3 data-t="p1"></h3>
           <div class="row"><span class="price" data-t="pr1"></span><span class="go" data-t="view"></span></div></div>
       </a>
       <a class="prod" data-href="/cover/">
-        <div class="ph"><img src="/img/cover.jpg" alt="" style="object-position:50% 55%"><span class="tag" data-t="pre"></span></div>
+        <div class="ph"><video data-v="cover" poster="/img/cover.jpg" muted autoplay loop playsinline preload="metadata"></video><span class="tag" data-t="pre"></span></div>
         <div class="info"><span class="cat" data-t="c2"></span><h3 data-t="p2"></h3>
           <div class="row"><span class="price" data-t="pr2"></span><span class="go" data-t="view"></span></div></div>
       </a>
@@ -177,6 +177,13 @@ const T = {
 };
 const q = new URLSearchParams(location.search);
 const pick = q.get('lang') || localStorage.getItem('lang') || (navigator.language || 'en').slice(0, 2);
+// Each product card plays its own short video in the chosen language (muted, looping, inline on phones).
+function setVideos(l) {
+  document.querySelectorAll('video[data-v]').forEach(v => {
+    const src = '/vid/' + v.dataset.v + '-' + l + '.mp4';
+    if (v.getAttribute('src') !== src) { v.src = src; v.play().catch(() => {}); }
+  });
+}
 function apply(l) {
   document.documentElement.lang = l;
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[l][e.dataset.t]);
@@ -184,6 +191,7 @@ function apply(l) {
   localStorage.setItem('lang', l);
   // Product links keep the language and the source tag (?s=), so clicks from each video can still be counted.
   const s = q.get('s');
+  setVideos(l);
   document.querySelectorAll('[data-href]').forEach(a => a.href = a.dataset.href + '?lang=' + l + (s ? '&s=' + encodeURIComponent(s) : ''));
 }
 document.getElementById('lang').onchange = e => apply(e.target.value);
