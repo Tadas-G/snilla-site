@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snilla – About</title><link rel="icon" href="/img/logo.png">
+<style>
+  :root { --bg:#faf7f2; --ink:#1f2421; --muted:#6b716d; --accent:#2e7d6b; --warm:#f2c14e; --line:#ece7df; }
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;max-width:640px;margin:auto}
+  .logo{font-weight:900;font-size:1.6rem;letter-spacing:-.03em;text-decoration:none;color:inherit}.logo span{color:var(--warm)}
+  select{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 6px}
+  main{max-width:640px;margin:0 auto;padding:0 18px 30px;line-height:1.6}
+  h1{font-size:1.5rem;margin:6px 0 12px} h2{font-size:1.05rem;margin:22px 0 6px}
+  p{margin:6px 0} .muted{color:var(--muted)}
+  details{border-top:1px solid var(--line);padding:11px 0} details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:700} details p{color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px} footer a{color:inherit}
+</style></head><body>
+<header><a class="logo" href="/">snilla<span>.</span></a>
+<select id="lang" aria-label="Language"><option value="en">EN</option><option value="de">DE</option><option value="sv">SV</option></select></header>
+<main id="m"></main>
+<footer>© 2026 Snilla · <a href="/about/" data-t="fAbout"></a> · <a href="/faq/" data-t="fFaq"></a> · <a href="/privacy/" data-t="fPriv"></a> · <a href="mailto:info@snilla.com">info@snilla.com</a></footer>
+<script>
+const F={en:{fAbout:'About',fFaq:'FAQ',fPriv:'Privacy'},de:{fAbout:'Über uns',fFaq:'FAQ',fPriv:'Datenschutz'},sv:{fAbout:'Om oss',fFaq:'Vanliga frågor',fPriv:'Integritet'}};
+const T={"en":"<h1>About Snilla</h1><p>Snilla is a small, new brand from Lithuania. We look for clever everyday things – for the kitchen, the car, clothes care – that we would actually use ourselves.</p><h2>How we work</h2><p>Before we sell anything, we show it in a short video and open free reservations. Only the products people really want make it into the shop. That way we do not fill a warehouse with things nobody needs.</p><h2>What is real and what is AI</h2><p>Some of our videos are AI-generated stories – for example, the Shavier superhero. We always label them. On each product page we say which photos come from the manufacturer and what is confirmed before launch.</p><h2>Right now</h2><p class=\"muted\">We are in pre-launch: nothing is for sale yet and we take no payments. If you reserve, you get one e-mail on launch day with 10% off.</p><h2>Contact</h2><p><a href=\"mailto:info@snilla.com\">info@snilla.com</a> – we answer every message ourselves.</p>","de":"<h1>Über Snilla</h1><p>Snilla ist eine kleine, neue Marke aus Litauen. Wir suchen clevere Alltagsdinge – für Küche, Auto und Kleiderpflege –, die wir selbst benutzen würden.</p><h2>So arbeiten wir</h2><p>Bevor wir etwas verkaufen, zeigen wir es in einem kurzen Video und öffnen kostenlose Reservierungen. Nur Produkte, die wirklich gewünscht werden, kommen in den Shop. So füllen wir kein Lager mit Dingen, die niemand braucht.</p><h2>Was echt ist und was KI</h2><p>Einige unserer Videos sind KI-generierte Geschichten – zum Beispiel der Shavier-Superheld. Wir kennzeichnen sie immer. Auf jeder Produktseite steht, welche Fotos vom Hersteller stammen und was vor dem Start bestätigt wird.</p><h2>Im Moment</h2><p class=\"muted\">Wir sind im Vorverkauf: Noch wird nichts verkauft und wir nehmen keine Zahlungen an. Wer reserviert, bekommt zum Start eine E-Mail mit 10 % Rabatt.</p><h2>Kontakt</h2><p><a href=\"mailto:info@snilla.com\">info@snilla.com</a> – wir beantworten jede Nachricht selbst.</p>","sv":"<h1>Om Snilla</h1><p>Snilla är ett litet, nytt märke från Litauen. Vi letar efter smarta vardagssaker – för köket, bilen och klädvård – som vi själva skulle använda.</p><h2>Så jobbar vi</h2><p>Innan vi säljer något visar vi det i en kort video och öppnar gratis reservationer. Bara produkter som folk verkligen vill ha kommer in i butiken. Så fyller vi inte ett lager med saker som ingen behöver.</p><h2>Vad som är äkta och vad som är AI</h2><p>Några av våra videor är AI-genererade berättelser – till exempel Shavier-superhjälten. Vi märker dem alltid. På varje produktsida står vilka foton som kommer från tillverkaren och vad som bekräftas före lansering.</p><h2>Just nu</h2><p class=\"muted\">Vi är i förlansering: inget säljs än och vi tar inte emot betalningar. Reserverar du får du ett mejl vid lansering med 10 % rabatt.</p><h2>Kontakt</h2><p><a href=\"mailto:info@snilla.com\">info@snilla.com</a> – vi svarar på varje meddelande själva.</p>"};
+const q=new URLSearchParams(location.search);
+const pick=q.get('lang')||localStorage.getItem('lang')||(navigator.language||'en').slice(0,2);
+function apply(l){document.documentElement.lang=l;document.getElementById('m').innerHTML=T[l];
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=F[l][e.dataset.t]);document.getElementById('lang').value=l;localStorage.setItem('lang',l);}
+document.getElementById('lang').onchange=e=>apply(e.target.value);
+apply(T[pick]?pick:'en');
+</script></body></html>
