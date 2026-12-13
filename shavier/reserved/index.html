@@ -22,7 +22,7 @@
   .ok { display:none; font-size:1.1rem; color:var(--ink); font-weight:700; }
   a { color:inherit; }
   .prod { display:flex; gap:12px; align-items:center; text-align:left; background:var(--bg); border-radius:14px; padding:10px; margin-bottom:16px; }
-  .prod img { width:64px; height:86px; object-fit:cover; border-radius:10px; }
+  .prod img { width:64px; height:86px; object-fit:contain; background:#fff; border-radius:10px; }
   .prod b { display:block; } .prod s { color:var(--muted); margin-right:6px; } .prod .now { color:var(--accent); font-weight:900; font-size:1.15rem; }
   .prod small { display:block; color:var(--muted); font-size:.78rem; }
   ol.steps { text-align:left; color:var(--ink); font-size:.92rem; padding-left:22px; margin:12px 0 4px; line-height:1.7; }
@@ -32,7 +32,7 @@
 <main>
   <div class="logo">snilla<span>.</span></div>
   <div class="card">
-    <div class="prod"><img src="/img/shavier-clean.jpg" alt=""><div><b data-t="name"></b><span><s data-t="old"></s><span class="now" data-t="now"></span></span><small data-t="tag"></small></div></div>
+    <div class="prod"><img src="/img/shavier-product.jpg" alt=""><div><b data-t="name"></b><span><s data-t="old"></s><span class="now" data-t="now"></span></span><small data-t="tag"></small></div></div>
     <h1 data-t="h1"></h1>
     <p data-t="p1"></p>
     <form id="f">

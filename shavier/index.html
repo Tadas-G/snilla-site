@@ -23,6 +23,7 @@
   .stage { position:relative; margin:auto; width:100%; max-width:calc(78vh * 9 / 16); aspect-ratio:9/16; overflow:hidden; }
   .stage img, .stage video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
   .stage [hidden] { display:none !important; }
+  .stage img { object-fit:contain; }
   .cap { color:#d9dedb; font-size:.8rem; text-align:center; margin:8px 0 0; min-height:1em; }
   .thumbs { display:flex; justify-content:center; gap:8px; margin-top:8px; }
   .th { position:relative; width:58px; aspect-ratio:9/16; border-radius:10px; overflow:hidden; padding:0; border:2px solid transparent; background:#000; cursor:pointer; opacity:.6; }
@@ -54,7 +55,7 @@
 <main>
   <div class="card">
     <div class="gal">
-      <div class="stage"><img id="main" src="/img/shavier.jpg" alt="" hidden><video data-v="shavier" poster="/img/shavier.jpg" muted loop playsinline preload="metadata"></video></div>
+      <div class="stage"><img id="main" src="/img/shavier-product.jpg" alt="" hidden><video data-v="shavier" poster="/img/shavier.jpg" muted loop playsinline preload="metadata"></video></div>
       <p class="cap" id="cap"></p>
       <div class="thumbs" id="thumbs"></div>
     </div>
@@ -79,15 +80,15 @@
 <footer>© 2026 Snilla · <a href="mailto:info@snilla.com">info@snilla.com</a> · <a href="/privacy/" data-t="privacy"></a></footer>
 <script>
 const T = {
-  en: { c1:'Before: fuzz pills on the sleeve', c2:'After: smooth again', cv:'Video', sUse:'Works on', vUse:'Wool coats, sweaters, knitwear, sofa covers', sPow:'Power', vPow:'Rechargeable via USB-C, battery level on the display', sHead:'Head', vHead:'Stainless-steel blades behind a protective mesh – they cut the pills, not the fabric', sBox:'In the box', vBox:'Shaver, USB-C cable, cleaning brush (confirmed before launch)', ai:'Video and photos: AI-generated illustrations. The superhero is fiction – the real Shavier is a hand-held lint shaver.', bar:'🧥 Launching this winter · EU delivery', badge:'Pre-launch', h1:'Shavier. Pilled coat? Smooth again.', sub:'Glide it over the fabric – the fuzz pills go into the chamber, your coat looks new again.', price:'€27.99', note:'Launch price · no payment now', b1:'Takes pills off coats, sweaters and sofas', b2:'Mesh head protects the fabric', b3:'Rechargeable, USB-C, no batteries', btn:'Reserve yours', privacy:'Privacy' },
-  de: { c1:'Vorher: Fusseln auf dem Ärmel', c2:'Nachher: wieder glatt', cv:'Video', sUse:'Für', vUse:'Wollmäntel, Pullover, Strick, Sofabezüge', sPow:'Strom', vPow:'Aufladbar per USB-C, Akkustand im Display', sHead:'Scherkopf', vHead:'Edelstahlklingen hinter einem Schutzgitter – sie schneiden die Fusseln, nicht den Stoff', sBox:'Lieferumfang', vBox:'Fusselrasierer, USB-C-Kabel, Reinigungsbürste (vor dem Start bestätigt)', ai:'Video und Fotos: KI-generierte Illustrationen. Der Superheld ist erfunden – der echte Shavier ist ein Fusselrasierer für die Hand.', bar:'🧥 Start diesen Winter · Lieferung in der EU', badge:'Vorverkauf', h1:'Shavier. Fusseln am Mantel? Wieder glatt.', sub:'Über den Stoff gleiten – die Fusseln landen im Behälter, dein Mantel sieht wieder neu aus.', price:'27,99 €', note:'Startpreis · jetzt keine Zahlung', b1:'Entfernt Fusseln von Mänteln, Pullovern und Sofas', b2:'Schutzgitter schont den Stoff', b3:'Aufladbar, USB-C, keine Batterien', btn:'Jetzt reservieren', privacy:'Datenschutz' },
-  sv: { c1:'Före: noppor på ärmen', c2:'Efter: slät igen', cv:'Video', sUse:'Fungerar på', vUse:'Ullkappor, tröjor, stickat, soffklädsel', sPow:'Ström', vPow:'Laddas via USB-C, batterinivå i displayen', sHead:'Huvud', vHead:'Blad i rostfritt stål bakom ett skyddsnät – de klipper nopporna, inte tyget', sBox:'I förpackningen', vBox:'Noppborttagare, USB-C-kabel, rengöringsborste (bekräftas före lansering)', ai:'Video och foton: AI-genererade illustrationer. Superhjälten är påhittad – den riktiga Shavier är en handhållen noppborttagare.', bar:'🧥 Lansering i vinter · leverans inom EU', badge:'Förlansering', h1:'Shavier. Noppig kappa? Slät igen.', sub:'Dra den över tyget – nopporna hamnar i behållaren och kappan ser ny ut igen.', price:'27,99 €', note:'Lanseringspris · ingen betalning nu', b1:'Tar bort noppor från kappor, tröjor och soffor', b2:'Skyddsnätet skonar tyget', b3:'Uppladdningsbar, USB-C, inga batterier', btn:'Reservera din', privacy:'Integritet' },
+  en: { c1:'Shavier – dark graphite, display shows battery level', c2:'Glide it over the fabric', c3:'Mesh head – cuts the pills, not the fabric', c4:'Lint chamber: twist off and empty', c5:'Blades inside the head', cv:'Video', sUse:'Works on', vUse:'Wool coats, sweaters, knitwear, sofa covers', sPow:'Power', vPow:'Rechargeable via USB-C, battery level on the display', sHead:'Head', vHead:'Stainless-steel blades behind a protective mesh – they cut the pills, not the fabric', sBox:'In the box', vBox:'Shaver, USB-C cable, cleaning brush (confirmed before launch)', ai:'The video is AI-generated – the superhero is fiction. Product photos: manufacturer.', bar:'🧥 Launching this winter · EU delivery', badge:'Pre-launch', h1:'Shavier. Pilled coat? Smooth again.', sub:'Glide it over the fabric – the fuzz pills go into the chamber, your coat looks new again.', price:'€27.99', note:'Launch price · no payment now', b1:'Takes pills off coats, sweaters and sofas', b2:'Mesh head protects the fabric', b3:'Rechargeable, USB-C, no batteries', btn:'Reserve yours', privacy:'Privacy' },
+  de: { c1:'Shavier – dunkles Graphit, Display zeigt den Akkustand', c2:'Einfach über den Stoff gleiten', c3:'Schutzgitter – schneidet die Fusseln, nicht den Stoff', c4:'Fusselbehälter: abdrehen und leeren', c5:'Die Klingen im Scherkopf', cv:'Video', sUse:'Für', vUse:'Wollmäntel, Pullover, Strick, Sofabezüge', sPow:'Strom', vPow:'Aufladbar per USB-C, Akkustand im Display', sHead:'Scherkopf', vHead:'Edelstahlklingen hinter einem Schutzgitter – sie schneiden die Fusseln, nicht den Stoff', sBox:'Lieferumfang', vBox:'Fusselrasierer, USB-C-Kabel, Reinigungsbürste (vor dem Start bestätigt)', ai:'Das Video ist KI-generiert – der Superheld ist erfunden. Produktfotos: Hersteller.', bar:'🧥 Start diesen Winter · Lieferung in der EU', badge:'Vorverkauf', h1:'Shavier. Fusseln am Mantel? Wieder glatt.', sub:'Über den Stoff gleiten – die Fusseln landen im Behälter, dein Mantel sieht wieder neu aus.', price:'27,99 €', note:'Startpreis · jetzt keine Zahlung', b1:'Entfernt Fusseln von Mänteln, Pullovern und Sofas', b2:'Schutzgitter schont den Stoff', b3:'Aufladbar, USB-C, keine Batterien', btn:'Jetzt reservieren', privacy:'Datenschutz' },
+  sv: { c1:'Shavier – mörk grafit, displayen visar batterinivån', c2:'Dra den över tyget', c3:'Skyddsnät – klipper nopporna, inte tyget', c4:'Luddbehållare: vrid av och töm', c5:'Bladen inuti huvudet', cv:'Video', sUse:'Fungerar på', vUse:'Ullkappor, tröjor, stickat, soffklädsel', sPow:'Ström', vPow:'Laddas via USB-C, batterinivå i displayen', sHead:'Huvud', vHead:'Blad i rostfritt stål bakom ett skyddsnät – de klipper nopporna, inte tyget', sBox:'I förpackningen', vBox:'Noppborttagare, USB-C-kabel, rengöringsborste (bekräftas före lansering)', ai:'Videon är AI-genererad – superhjälten är påhittad. Produktfoton: tillverkaren.', bar:'🧥 Lansering i vinter · leverans inom EU', badge:'Förlansering', h1:'Shavier. Noppig kappa? Slät igen.', sub:'Dra den över tyget – nopporna hamnar i behållaren och kappan ser ny ut igen.', price:'27,99 €', note:'Lanseringspris · ingen betalning nu', b1:'Tar bort noppor från kappor, tröjor och soffor', b2:'Skyddsnätet skonar tyget', b3:'Uppladdningsbar, USB-C, inga batterier', btn:'Reservera din', privacy:'Integritet' },
 };
 const q = new URLSearchParams(location.search);
 const pick = q.get('lang') || localStorage.getItem('lang') || (navigator.language || 'en').slice(0, 2);
 const lang = T[pick] ? pick : 'en';
-// Gallery: before/after photos, then the video. The page opens on the video.
-const IMGS = ['/img/shavier-pills.jpg', '/img/shavier-clean.jpg'];
+// Gallery: supplier product photos, then the video. The page opens on the video.
+const IMGS = ['/img/shavier-product.jpg', '/img/shavier-use.jpg', '/img/shavier-mesh.jpg', '/img/shavier-empty.jpg', '/img/shavier-blade.jpg'];
 document.getElementById('thumbs').innerHTML = IMGS.map((src, i) =>
   `<button class="th" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${src}" alt=""></button>`).join('') +
   `<button class="th" data-i="${IMGS.length}" aria-label="Video"><img src="/img/shavier.jpg" alt=""><span>▶</span></button>`;
@@ -98,7 +99,7 @@ function show(i) {
   document.querySelectorAll('.th').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
   if (i < IMGS.length) { main.src = IMGS[i]; main.hidden = false; v.hidden = true; v.pause(); }
   else { main.hidden = true; v.hidden = false; v.currentTime = 0; v.play().catch(() => {}); }
-  document.getElementById('cap').textContent = [t.c1, t.c2, t.cv][i] || '';
+  document.getElementById('cap').textContent = [t.c1, t.c2, t.c3, t.c4, t.c5, t.cv][i] || '';
 }
 document.querySelectorAll('.th').forEach(b => b.onclick = () => show(+b.dataset.i));
 function apply(l) {
