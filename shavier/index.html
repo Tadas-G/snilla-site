@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snilla – Shavier. Pilled coat? Fixed in minutes.</title>
+<meta name="description" content="Shavier: a rechargeable lint shaver that takes the fuzz pills off coats and sweaters.">
+<meta property="og:title" content="Snilla – Shavier lint shaver">
+<meta property="og:image" content="https://snilla.com/img/shavier.jpg">
+<link rel="icon" href="/img/logo.png">
+<style>
+  :root { --bg:#faf7f2; --ink:#1f2421; --muted:#6b716d; --accent:#2e7d6b; --warm:#f2c14e; --line:#ece7df; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  .bar { background:var(--ink); color:#fff; text-align:center; font-size:.8rem; padding:7px 10px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:14px 18px; max-width:560px; margin:auto; }
+  .logo { font-weight:900; font-size:1.6rem; letter-spacing:-.03em; text-decoration:none; color:inherit; }
+  .logo span { color:var(--warm); }
+  select { border:1px solid var(--line); background:#fff; border-radius:8px; padding:4px 6px; }
+  main { max-width:560px; margin:auto; padding:0 18px 40px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  .gal { background:#1f2421; padding-bottom:10px; }
+  .stage { position:relative; margin:auto; width:100%; max-width:calc(78vh * 9 / 16); aspect-ratio:9/16; overflow:hidden; }
+  .stage img, .stage video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .stage [hidden] { display:none !important; }
+  .cap { color:#d9dedb; font-size:.8rem; text-align:center; margin:8px 0 0; min-height:1em; }
+  .thumbs { display:flex; justify-content:center; gap:8px; margin-top:8px; }
+  .th { position:relative; width:58px; aspect-ratio:9/16; border-radius:10px; overflow:hidden; padding:0; border:2px solid transparent; background:#000; cursor:pointer; opacity:.6; }
+  .th.on { border-color:var(--warm); opacity:1; }
+  .th img { width:100%; height:100%; object-fit:cover; display:block; }
+  .th span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.3rem; background:rgba(0,0,0,.35); }
+  .in { padding:18px; }
+  h1 { margin:0 0 6px; font-size:1.5rem; line-height:1.2; }
+  .sub { margin:0; color:var(--muted); }
+  .price { font-size:1.8rem; font-weight:900; margin:14px 0 0; }
+  .note { font-size:.85rem; color:var(--muted); margin:2px 0 0; }
+  ul { padding-left:20px; margin:14px 0; } li { margin:5px 0; }
+  .btn { display:block; width:100%; text-align:center; padding:16px; border-radius:12px; font-weight:800; font-size:1.1rem; border:0; background:var(--accent); color:#fff; text-decoration:none; margin-top:14px; }
+  .badge { display:inline-block; background:var(--warm); font-size:.75rem; font-weight:800; padding:3px 10px; border-radius:99px; margin-bottom:10px; }
+  .ai { font-size:.75rem; color:var(--muted); margin-top:8px; }
+  .spec { width:100%; border-collapse:collapse; font-size:.9rem; margin:6px 0 4px; }
+  .spec th { text-align:left; color:var(--muted); font-weight:600; padding:7px 10px 7px 0; width:32%; vertical-align:top; border-top:1px solid var(--line); }
+  .spec td { padding:7px 0; border-top:1px solid var(--line); }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; padding:20px; }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<div class="bar" data-t="bar"></div>
+<header>
+  <a class="logo" href="/">snilla<span>.</span></a>
+  <select id="lang" aria-label="Language"><option value="en">EN</option><option value="de">DE</option><option value="sv">SV</option></select>
+</header>
+<main>
+  <div class="card">
+    <div class="gal">
+      <div class="stage"><img id="main" src="/img/shavier.jpg" alt="" hidden><video data-v="shavier" poster="/img/shavier.jpg" muted loop playsinline preload="metadata"></video></div>
+      <p class="cap" id="cap"></p>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="in">
+      <span class="badge" data-t="badge"></span>
+      <h1 data-t="h1"></h1>
+      <p class="sub" data-t="sub"></p>
+      <p class="price" data-t="price"></p>
+      <p class="note" data-t="note"></p>
+      <ul><li data-t="b1"></li><li data-t="b2"></li><li data-t="b3"></li></ul>
+      <table class="spec">
+        <tr><th data-t="sUse"></th><td data-t="vUse"></td></tr>
+        <tr><th data-t="sPow"></th><td data-t="vPow"></td></tr>
+        <tr><th data-t="sHead"></th><td data-t="vHead"></td></tr>
+        <tr><th data-t="sBox"></th><td data-t="vBox"></td></tr>
+      </table>
+      <a class="btn" id="go" href="/shavier/reserved/" data-t="btn"></a>
+      <p class="ai" data-t="ai"></p>
+    </div>
+  </div>
+</main>
+<footer>© 2026 Snilla · <a href="mailto:info@snilla.com">info@snilla.com</a> · <a href="/privacy/" data-t="privacy"></a></footer>
+<script>
+const T = {
+  en: { c1:'Before: fuzz pills on the sleeve', c2:'After: smooth again', cv:'Video', sUse:'Works on', vUse:'Wool coats, sweaters, knitwear, sofa covers', sPow:'Power', vPow:'Rechargeable via USB-C, battery level on the display', sHead:'Head', vHead:'Stainless-steel blades behind a protective mesh – they cut the pills, not the fabric', sBox:'In the box', vBox:'Shaver, USB-C cable, cleaning brush (confirmed before launch)', ai:'Video and photos: AI-generated illustrations. The superhero is fiction – the real Shavier is a hand-held lint shaver.', bar:'🧥 Launching this winter · EU delivery', badge:'Pre-launch', h1:'Shavier. Pilled coat? Smooth again.', sub:'Glide it over the fabric – the fuzz pills go into the chamber, your coat looks new again.', price:'€27.99', note:'Launch price · no payment now', b1:'Takes pills off coats, sweaters and sofas', b2:'Mesh head protects the fabric', b3:'Rechargeable, USB-C, no batteries', btn:'Reserve yours', privacy:'Privacy' },
+  de: { c1:'Vorher: Fusseln auf dem Ärmel', c2:'Nachher: wieder glatt', cv:'Video', sUse:'Für', vUse:'Wollmäntel, Pullover, Strick, Sofabezüge', sPow:'Strom', vPow:'Aufladbar per USB-C, Akkustand im Display', sHead:'Scherkopf', vHead:'Edelstahlklingen hinter einem Schutzgitter – sie schneiden die Fusseln, nicht den Stoff', sBox:'Lieferumfang', vBox:'Fusselrasierer, USB-C-Kabel, Reinigungsbürste (vor dem Start bestätigt)', ai:'Video und Fotos: KI-generierte Illustrationen. Der Superheld ist erfunden – der echte Shavier ist ein Fusselrasierer für die Hand.', bar:'🧥 Start diesen Winter · Lieferung in der EU', badge:'Vorverkauf', h1:'Shavier. Fusseln am Mantel? Wieder glatt.', sub:'Über den Stoff gleiten – die Fusseln landen im Behälter, dein Mantel sieht wieder neu aus.', price:'27,99 €', note:'Startpreis · jetzt keine Zahlung', b1:'Entfernt Fusseln von Mänteln, Pullovern und Sofas', b2:'Schutzgitter schont den Stoff', b3:'Aufladbar, USB-C, keine Batterien', btn:'Jetzt reservieren', privacy:'Datenschutz' },
+  sv: { c1:'Före: noppor på ärmen', c2:'Efter: slät igen', cv:'Video', sUse:'Fungerar på', vUse:'Ullkappor, tröjor, stickat, soffklädsel', sPow:'Ström', vPow:'Laddas via USB-C, batterinivå i displayen', sHead:'Huvud', vHead:'Blad i rostfritt stål bakom ett skyddsnät – de klipper nopporna, inte tyget', sBox:'I förpackningen', vBox:'Noppborttagare, USB-C-kabel, rengöringsborste (bekräftas före lansering)', ai:'Video och foton: AI-genererade illustrationer. Superhjälten är påhittad – den riktiga Shavier är en handhållen noppborttagare.', bar:'🧥 Lansering i vinter · leverans inom EU', badge:'Förlansering', h1:'Shavier. Noppig kappa? Slät igen.', sub:'Dra den över tyget – nopporna hamnar i behållaren och kappan ser ny ut igen.', price:'27,99 €', note:'Lanseringspris · ingen betalning nu', b1:'Tar bort noppor från kappor, tröjor och soffor', b2:'Skyddsnätet skonar tyget', b3:'Uppladdningsbar, USB-C, inga batterier', btn:'Reservera din', privacy:'Integritet' },
+};
+const q = new URLSearchParams(location.search);
+const pick = q.get('lang') || localStorage.getItem('lang') || (navigator.language || 'en').slice(0, 2);
+const lang = T[pick] ? pick : 'en';
+// Gallery: before/after photos, then the video. The page opens on the video.
+const IMGS = ['/img/shavier-pills.jpg', '/img/shavier-clean.jpg'];
+document.getElementById('thumbs').innerHTML = IMGS.map((src, i) =>
+  `<button class="th" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${src}" alt=""></button>`).join('') +
+  `<button class="th" data-i="${IMGS.length}" aria-label="Video"><img src="/img/shavier.jpg" alt=""><span>▶</span></button>`;
+let cur = IMGS.length;
+function show(i) {
+  cur = i;
+  const main = document.getElementById('main'), v = document.querySelector('video[data-v]'), t = T[document.documentElement.lang] || T.en;
+  document.querySelectorAll('.th').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  if (i < IMGS.length) { main.src = IMGS[i]; main.hidden = false; v.hidden = true; v.pause(); }
+  else { main.hidden = true; v.hidden = false; v.currentTime = 0; v.play().catch(() => {}); }
+  document.getElementById('cap').textContent = [t.c1, t.c2, t.cv][i] || '';
+}
+document.querySelectorAll('.th').forEach(b => b.onclick = () => show(+b.dataset.i));
+function apply(l) {
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[l][e.dataset.t]);
+  document.getElementById('lang').value = l;
+  // The product video at the top plays in the chosen language.
+  const v = document.querySelector('video[data-v]'), src = '/vid/' + v.dataset.v + '-' + l + '.mp4';
+  if (v.getAttribute('src') !== src) { v.src = src; if (!v.hidden) v.play().catch(() => {}); }
+  show(cur);
+  localStorage.setItem('lang', l);
+  // Keeps the source video (?s=) on the reserve click, so each video's buy intent can be counted.
+  const s = q.get('s');
+  document.getElementById('go').href = '/shavier/reserved/?lang=' + l + (s ? '&s=' + encodeURIComponent(s) : '');
+}
+document.getElementById('lang').onchange = e => apply(e.target.value);
+apply(lang);
+</script>
+</body>
+</html>
